@@ -1,0 +1,55 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}M5 Reminder{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="{% url 'dashboard' %}" class="brand">
+        <span class="brand-icon">M5</span>
+        <span>M5 <b>Reminder</b></span>
+    </a>
+
+    <nav class="nav-links">
+        {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'add_task' %}">Add Task</a>
+            <form method="POST" action="{% url 'logout' %}" class="logout-form">
+                {% csrf_token %}
+                <button class="nav-logout" type="submit">Logout ↗</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}" class="nav-register">Get Started</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main class="main-container">
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 M5 Reminder. Stay focused. Stay organized.</p>
+</footer>
+
+</body>
+</html>

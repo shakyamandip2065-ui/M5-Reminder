@@ -1,0 +1,120 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | M5 Reminder{% endblock %}
+
+{% block content %}
+<section class="dashboard">
+
+    <div class="dashboard-heading">
+        <div>
+            <span class="eyebrow">YOUR WORKSPACE</span>
+            <h1>Hello, {{ user.username }}.</h1>
+            <p>Make today count. One task at a time.</p>
+        </div>
+
+        <a href="{% url 'add_task' %}" class="primary-btn">
+            + New Task
+        </a>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span>Total Tasks</span>
+            <h2>{{ total }}</h2>
+            <small>All your tasks</small>
+        </div>
+
+        <div class="stat-card">
+            <span>Pending</span>
+            <h2>{{ pending }}</h2>
+            <small>Still to complete</small>
+        </div>
+
+        <div class="stat-card">
+            <span>Completed</span>
+            <h2>{{ completed }}</h2>
+            <small>Successfully finished</small>
+        </div>
+    </div>
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">YOUR SCHEDULE</span>
+            <h2>My Tasks</h2>
+        </div>
+        <span class="task-count">{{ total }} tasks</span>
+    </div>
+
+    {% if tasks %}
+        <div class="task-list">
+            {% for task in tasks %}
+                <article class="task-card {% if task.completed %}task-done{% endif %}">
+
+                    <div class="task-main">
+                        <div class="task-check">
+                            {% if task.completed %}✓{% else %}○{% endif %}
+                        </div>
+
+                        <div class="task-info">
+                            <h3>{{ task.title }}</h3>
+
+                            {% if task.description %}
+                                <p>{{ task.description }}</p>
+                            {% endif %}
+
+                            <div class="task-meta">
+                                <span>{{ task.due_at|date:"M d, Y - h:i A" }}</span>
+                                <span class="priority {{ task.priority|lower }}">
+                                    {{ task.priority }}
+                                </span>
+                                <span>
+                                    {% if task.completed %}
+                                        Completed
+                                    {% else %}
+                                        Pending
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-actions">
+                        <a href="{% url 'edit_task' task.id %}" class="small-btn">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{% url 'complete_task' task.id %}">
+                            {% csrf_token %}
+                            <button class="small-btn" type="submit">
+                                {% if task.completed %}Undo{% else %}Complete{% endif %}
+                            </button>
+                        </form>
+
+                        <form method="POST"
+                              action="{% url 'delete_task' task.id %}"
+                              onsubmit="return confirm('Delete this task?');">
+                            {% csrf_token %}
+                            <button class="small-btn delete-btn" type="submit">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">✦</div>
+            <h2>Your task list is empty.</h2>
+            <p>Start organizing your day by creating your first task.</p>
+            <a href="{% url 'add_task' %}" class="primary-btn">
+                Create First Task →
+            </a>
+        </div>
+    {% endif %}
+
+</section>
+{% endblock %}

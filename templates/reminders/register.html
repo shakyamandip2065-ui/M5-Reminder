@@ -1,0 +1,47 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Register | M5 Reminder{% endblock %}
+
+{% block content %}
+<section class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-logo">M5</div>
+
+        <span class="eyebrow">GET STARTED</span>
+        <h1>Create your account.</h1>
+        <p class="auth-description">
+            Organize your work and make every day productive.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Username</label>
+            <input type="text" name="username"
+                   placeholder="Choose a username" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   placeholder="Enter your Gmail address" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="At least 8 characters" required>
+
+            <label>Confirm Password</label>
+            <input type="password" name="confirm_password"
+                   placeholder="Enter password again" required>
+
+            <button type="submit" class="primary-btn full-btn">
+                Create Account <span>→</span>
+            </button>
+        </form>
+
+        <p class="auth-bottom">
+            Already registered?
+            <a href="{% url 'login' %}">Sign in</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

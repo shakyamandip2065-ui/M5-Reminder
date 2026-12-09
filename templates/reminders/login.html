@@ -1,0 +1,43 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Login | M5 Reminder{% endblock %}
+
+{% block content %}
+<section class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-logo">M5</div>
+
+        <span class="eyebrow">WELCOME BACK</span>
+        <h1>Good to see you.</h1>
+        <p class="auth-description">
+            Sign in to continue managing your daily tasks.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Username</label>
+            <input type="text" name="username"
+                   placeholder="Enter your username" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter your password" required>
+
+            <div class="forgot-row">
+                <a href="{% url 'forgot_password' %}">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="primary-btn full-btn">
+                Sign In <span>→</span>
+            </button>
+        </form>
+
+        <p class="auth-bottom">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create account</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

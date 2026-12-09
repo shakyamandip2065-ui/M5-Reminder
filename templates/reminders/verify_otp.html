@@ -1,0 +1,40 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Verify OTP | M5 Reminder{% endblock %}
+
+{% block content %}
+<section class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-logo">M5</div>
+
+        <span class="eyebrow">EMAIL VERIFICATION</span>
+        <h1>Check your inbox.</h1>
+        <p class="auth-description">
+            Enter the six-digit verification code sent to your email.
+            The code expires in five minutes.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Verification Code</label>
+            <input type="text" name="otp"
+                   placeholder="000000"
+                   maxlength="6"
+                   inputmode="numeric"
+                   pattern="[0-9]{6}"
+                   autocomplete="one-time-code"
+                   required>
+
+            <button type="submit" class="primary-btn full-btn">
+                Verify Code <span>→</span>
+            </button>
+        </form>
+
+        <p class="auth-bottom">
+            <a href="{% url 'forgot_password' %}">Request a new code</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

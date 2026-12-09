@@ -1,0 +1,60 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} | M5 Reminder{% endblock %}
+
+{% block content %}
+<section class="auth-wrapper">
+    <div class="auth-card task-form-card">
+
+        <span class="eyebrow">TASK MANAGEMENT</span>
+        <h1>{{ page_title }}</h1>
+        <p class="auth-description">
+            Add the details and organize your schedule.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Task Title</label>
+            <input type="text" name="title"
+                   value="{{ task.title|default:'' }}"
+                   placeholder="What do you need to do?" required>
+
+            <label>Description</label>
+            <textarea name="description"
+                      placeholder="Add more details...">{{ task.description|default:'' }}</textarea>
+
+            <label>Due Date and Time</label>
+            <input type="datetime-local" name="due_at"
+                   value="{% if task %}{{ task.due_at|date:'Y-m-d\\TH:i' }}{% endif %}"
+                   required>
+
+            <label>Priority</label>
+            <select name="priority">
+                <option value="Low"
+                    {% if task.priority == 'Low' %}selected{% endif %}>
+                    Low
+                </option>
+                <option value="Medium"
+                    {% if not task or task.priority == 'Medium' %}selected{% endif %}>
+                    Medium
+                </option>
+                <option value="High"
+                    {% if task.priority == 'High' %}selected{% endif %}>
+                    High
+                </option>
+            </select>
+
+            <button type="submit" class="primary-btn full-btn">
+                Save Task →
+            </button>
+
+            <a href="{% url 'dashboard' %}" class="cancel-link">
+                Cancel and return
+            </a>
+        </form>
+
+    </div>
+</section>
+{% endblock %}
