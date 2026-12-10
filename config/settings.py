@@ -8,7 +8,11 @@ SECRET_KEY = "m5-reminder-development-secret-key"
 
 DEBUG = True
 
-ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "localhost",
+    "m5-reminder.onrender.com",
+]
 
 
 INSTALLED_APPS = [
