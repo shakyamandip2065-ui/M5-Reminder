@@ -16,6 +16,8 @@ ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
     "127.0.0.1,localhost,m5-reminder.onrender.com"
 ).split(",")
+print("DEBUG ALLOWED HOSTS:", ALLOWED_HOSTS)
+
 
 INSTALLED_APPS = [
     "django.contrib.admin",
